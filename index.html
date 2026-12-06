@@ -9,6 +9,20 @@
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+  <!-- password gate (only active when runtime.js defines NAI_GATE) -->
+  <div class="gate hidden" id="gate">
+    <div class="gate-card" id="gateCard">
+      <div class="gate-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c2.2 3 4 6.4 4 10.2 0 2.6-1.7 4.6-4 4.6s-4-2-4-4.6c0-3.8 1.8-7.2 4-10.2z"/><path d="M12 9v8" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+      </div>
+      <h2>NovelAI Image Generation</h2>
+      <p>This page is password protected.</p>
+      <input id="gateInput" type="password" autocomplete="current-password" placeholder="Enter password">
+      <button class="btn primary" id="gateBtn">Unlock</button>
+      <div class="gate-err" id="gateErr"></div>
+    </div>
+  </div>
+
   <div class="image-gen-page" id="app">
     <div class="image-gen-body">
       <div class="image-gen-main">
@@ -205,6 +219,60 @@
   </div>
 
   <script src="runtime.js"></script>
-  <script type="module" src="js/app.js"></script>
+  <script>
+    /* Boot the app only after the password gate is passed (when configured). */
+    (function () {
+      var gate = window.NAI_GATE;
+      function boot() {
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'js/app.js';
+        document.body.appendChild(s);
+      }
+      if (!gate || !gate.hash) { boot(); return; }
+      var unlocked = false;
+      try { unlocked = sessionStorage.getItem('nai-gate') === 'ok'; } catch (_) {}
+      if (unlocked) { boot(); return; }
+
+      var node = document.getElementById('gate');
+      var card = document.getElementById('gateCard');
+      var input = document.getElementById('gateInput');
+      var btn = document.getElementById('gateBtn');
+      var err = document.getElementById('gateErr');
+      node.classList.remove('hidden');
+
+      function digest(text) {
+        return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
+          return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        });
+      }
+      var busy = false;
+      function tryUnlock() {
+        if (busy) return;
+        busy = true;
+        err.textContent = '';
+        digest(input.value).then(function (h) {
+          busy = false;
+          if (h === gate.hash) {
+            try { sessionStorage.setItem('nai-gate', 'ok'); } catch (_) {}
+            node.classList.add('hidden');
+            boot();
+          } else {
+            err.textContent = 'Wrong password.';
+            input.value = '';
+            input.focus();
+            card.classList.add('shake');
+            setTimeout(function () { card.classList.remove('shake'); }, 380);
+          }
+        }).catch(function () {
+          busy = false;
+          err.textContent = 'Password check failed (requires HTTPS).';
+        });
+      }
+      btn.addEventListener('click', tryUnlock);
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryUnlock(); });
+      input.focus();
+    })();
+  </script>
 </body>
 </html>
