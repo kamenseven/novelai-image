@@ -1,0 +1,26 @@
+[
+  {
+    "src": "samples/sample_1.png",
+    "prompt": "1girl, solo, long hair, blue eyes, cherry blossoms, spring, petals"
+  },
+  {
+    "src": "samples/sample_2.png",
+    "prompt": "1boy, solo, short hair, hoodie, city at night, neon lights, rain"
+  },
+  {
+    "src": "samples/sample_3.png",
+    "prompt": "scenery, mountain lake, sunrise, clouds, reflections, no humans"
+  },
+  {
+    "src": "samples/sample_4.png",
+    "prompt": "1girl, solo, cat ears, maid outfit, tea, indoors, window light"
+  },
+  {
+    "src": "samples/sample_5.png",
+    "prompt": "mecha, robot, hangar, sparks, no humans, industrial"
+  },
+  {
+    "src": "samples/sample_6.png",
+    "prompt": "1girl, solo, witch hat, forest, fireflies, night, magic"
+  }
+]

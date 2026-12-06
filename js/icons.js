@@ -1,0 +1,58 @@
+/* Inline SVG icons (stroke based, currentColor). */
+
+const P = {
+  logo: '<path d="M12 2.5c2.2 3 4 6.4 4 10.2 0 2.6-1.7 4.6-4 4.6s-4-2-4-4.6c0-3.8 1.8-7.2 4-10.2z"/><path d="M12 9v8"/><path d="M9.5 17.5h5"/><path d="M12 19.5v2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  anlas: '<path d="M12 3l2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3z"/>',
+  dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/>',
+  reset: '<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/>',
+  chevronDown: '<path d="M6 9l6 6 6-6"/>',
+  chevronRight: '<path d="M9 6l6 6-6 6"/>',
+  caretRight: '<path d="M8 5l7 7-7 7z" fill="currentColor"/>',
+  caretDown: '<path d="M5 8l7 7 7-7z" fill="currentColor"/>',
+  maximize: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  minimize: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-6 6-2-2-5 5"/>',
+  unlink: '<path d="M15 7l2-2a4 4 0 0 1 6 6l-2 2"/><path d="M9 17l-2 2a4 4 0 0 1-6-6l2-2"/><path d="M8 12h8"/>',
+  sliders: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h10M18 18h2"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="16" cy="18" r="2"/>',
+  pencil: '<path d="M4 20l4-1 11-11a2.8 2.8 0 0 0-4-4L4 15l-1 5z"/><path d="M14 6l4 4"/>',
+  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',
+  trash: '<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/>',
+  download: '<path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/>',
+  clipboard: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/>',
+  pin: '<path d="M12 21v-7"/><path d="M8 3h8l-1 6 3 3v2H6v-2l3-3-1-6z"/>',
+  seed: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 10h6M9 14h6"/>',
+  upscale: '<path d="M4 20h16"/><path d="M6 16l6-6 6 6"/><path d="M12 10V4"/><path d="M9 7l3-3 3 3"/>',
+  variations: '<path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M4 20v-5h5"/>',
+  baseImage: '<rect x="3" y="5" width="13" height="13" rx="2"/><path d="M21 9v10a2 2 0 0 1-2 2H9"/><path d="M7 14l3-3 4 4"/>',
+  inpaint: '<path d="M4 20c3 0 4-2 4-4 0-2 1-3 3-3 3 0 5-2 5-5"/><path d="M14 6l4 4"/><path d="M17 3l4 4-9 9-4-4z"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  check: '<path d="M5 12l5 5L20 7"/>',
+  female: '<circle cx="12" cy="9" r="4"/><path d="M12 13v7M9 17h6"/>',
+  male: '<circle cx="10" cy="14" r="4"/><path d="M14 10l5-5M15 5h4v4"/>',
+  other: '<circle cx="12" cy="12" r="8"/><path d="M8 12h8"/>',
+  portrait: '<rect x="7" y="3" width="10" height="18" rx="2"/>',
+  landscape: '<rect x="3" y="7" width="18" height="10" rx="2"/>',
+  square: '<rect x="5" y="5" width="14" height="14" rx="2"/>',
+  sparkles: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/>',
+  search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/>',
+  history: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.8" fill="currentColor"/>',
+  warning: '<path d="M12 4l9 16H3L12 4z"/><path d="M12 10v5"/><circle cx="12" cy="17.5" r="0.8" fill="currentColor"/>',
+  upload: '<path d="M12 16V5"/><path d="M7 10l5-5 5 5"/><path d="M5 20h14"/>',
+  save: '<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
+  zap: '<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+};
+
+export function icon(name, cls = '') {
+  return `<svg class="ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg>`;
+}
+
+export const ICON_NAMES = Object.keys(P);

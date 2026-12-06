@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Image Generation - NovelAI</title>
+  <meta name="theme-color" content="#191B31">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23F5F3C2'%3E%3Cpath d='M12 2.5c2.2 3 4 6.4 4 10.2 0 2.6-1.7 4.6-4 4.6s-4-2-4-4.6c0-3.8 1.8-7.2 4-10.2z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="image-gen-page" id="app">
+    <div class="image-gen-body">
+      <div class="image-gen-main">
+
+        <!-- ------------------------------------------------------ sidebar -->
+        <aside class="image-gen-panel image-gen-panel-sidebar">
+          <!-- mobile bottom sheet header (visible <= 820px only) -->
+          <div class="mobile-sheet-head" id="mobileSheetHead">
+            <div class="m-handle" id="mHandle"></div>
+            <div class="m-tabs" id="mobileTabs">
+              <button class="m-tab on" data-mtab="prompt">Prompt</button>
+              <button class="m-tab" data-mtab="refs">Reference Images</button>
+              <button class="m-tab" data-mtab="chunks">Chunks</button>
+              <span class="spacer"></span>
+              <button class="m-icon" id="mobileCollapseBtn" title="Collapse"></button>
+            </div>
+            <button class="m-prompt-row" id="mobilePromptRow">
+              <span class="m-prompt-text" id="mobilePromptText">Tap to add a prompt...</span>
+            </button>
+            <div class="m-mini-row" id="mobileMiniRow"></div>
+          </div>
+
+          <div class="image-gen-nav-row">
+            <button class="logo-btn" id="logoBtn" title="NovelAI"></button>
+            <div class="anlas-pill" title="Anlas">
+              <span class="label">Anlas:</span>
+              <span class="value"><span id="anlasValue">0</span><span id="anlasIcon"></span></span>
+            </div>
+            <button class="icon-btn" id="anlasPlusBtn" title="Purchase Anlas"></button>
+            <button class="icon-btn ghost" id="menuBtn" title="Menu"></button>
+          </div>
+
+          <div class="opus-bar hidden" id="opusBar">
+            <div class="bar"><i id="opusFill" style="width:0%"></i></div>
+            <div class="txt" id="opusText"></div>
+          </div>
+
+          <div class="sidebar-scroll" id="sidebarScroll">
+            <!-- model / mode / effort -->
+            <div class="model-mode-row" id="modelModeRow">
+              <div class="field">
+                <span class="lbl">Model</span>
+                <div class="select" id="modelSelect"></div>
+              </div>
+              <div class="field">
+                <span class="lbl">Mode</span>
+                <button class="mode-btn" id="modeBtn"></button>
+              </div>
+              <div class="field hidden" id="effortField">
+                <span class="lbl">Effort</span>
+                <div class="seg" id="effortSeg">
+                  <button data-effort="medium">Medium</button>
+                  <button data-effort="high">High</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- prompt -->
+            <div class="prompt-input-box prompt-input-box-prompt" id="promptBox">
+              <div class="box-head">
+                <span class="title">Prompt</span>
+                <span class="tokens" id="promptTokens"></span>
+                <span class="spacer"></span>
+                <button class="icon-btn" id="promptImportBtn" title="Import Image"></button>
+                <button class="icon-btn" id="promptExpandBtn" title="Expand"></button>
+              </div>
+              <div class="editor">
+                <div class="editor-highlight" id="promptHighlight" aria-hidden="true"></div>
+                <textarea class="editor-input" id="promptInput" spellcheck="false" placeholder="Write your prompt here. Use tags to sculpt your outputs."></textarea>
+              </div>
+              <div class="box-foot">
+                <button class="chip-toggle" id="transparentBtn" title="Transparent BG"></button>
+                <span class="spacer"></span>
+                <div class="select sm" id="qualitySelect"></div>
+              </div>
+            </div>
+
+            <!-- undesired content -->
+            <div class="prompt-input-box prompt-input-box-undesired-content" id="ucBox">
+              <div class="box-head">
+                <span class="title">Undesired Content</span>
+                <span class="spacer"></span>
+                <button class="icon-btn" id="ucDetachBtn" title="Detach Undesired Content"></button>
+              </div>
+              <div class="editor">
+                <div class="editor-highlight" id="ucHighlight" aria-hidden="true"></div>
+                <textarea class="editor-input" id="ucInput" spellcheck="false" placeholder="Write what you want removed from the generation."></textarea>
+              </div>
+              <div class="box-foot">
+                <span class="spacer"></span>
+                <div class="select sm" id="ucSelect"></div>
+              </div>
+            </div>
+
+            <!-- character prompts -->
+            <div class="card image-gen-character-prompts" id="charPrompts">
+              <div class="char-prompts-head">
+                <div class="txt">
+                  <div class="title">Character Prompts</div>
+                  <div class="sub">Create a separate prompt for characters in your scene.</div>
+                </div>
+                <button class="square-btn" id="addCharBtn" title="Add Character"></button>
+              </div>
+              <div class="col" id="charList" style="margin-top:8px"></div>
+              <div class="char-pos hidden" id="charPosPanel" style="margin-top:8px"></div>
+            </div>
+
+            <!-- reference images -->
+            <div class="image-gen-image-inputs" id="imageInputs">
+              <div class="section-label">Reference Images</div>
+              <div class="col" id="refRows" style="margin-top:6px"></div>
+            </div>
+
+            <!-- image settings -->
+            <div class="image-gen-image-settings">
+              <div class="section-label">Image Settings</div>
+              <div class="image-gen-resolution" style="margin-top:6px">
+                <div class="res-top">
+                  <span class="lbl">Resolution</span>
+                  <div class="dims">
+                    <input class="num-input" id="widthInput" type="number" step="64" min="64" max="2048">
+                    <span class="muted">×</span>
+                    <input class="num-input" id="heightInput" type="number" step="64" min="64" max="2048">
+                  </div>
+                </div>
+                <div class="res-bottom">
+                  <div class="select lg" id="resCategorySelect"></div>
+                  <div class="orient-group" id="orientGroup"></div>
+                </div>
+                <div class="muted" id="resWarning" style="font-size:12px"></div>
+              </div>
+
+              <div class="image-gen-image-count" style="margin-top:12px">
+                <span class="lbl" style="font-size:14px">Number of Images</span>
+                <div class="count-row" id="countRow"></div>
+              </div>
+            </div>
+
+            <!-- mobile-only prompt chunks pane -->
+            <div class="mobile-chunks-pane" id="mobileChunksPane">
+              <div class="section-label">Prompt Chunks</div>
+              <div class="muted" style="font-size:13px;margin-top:6px">No custom prompt chunks yet. Click + to add one.</div>
+              <button class="btn sm" style="margin-top:10px" id="mChunksAddBtn">+ Add Prompt Chunk</button>
+            </div>
+          </div>
+
+          <!-- footer: AI settings + generate -->
+          <div class="image-gen-footer">
+            <div class="image-gen-ai-settings" id="aiSettings"></div>
+            <button class="image-gen-generate-button" id="generateBtn">
+              <span class="lbl" id="generateLabel">Generate 1 Image</span>
+              <span class="cost"><span id="generateCost">0</span><span id="generateCostIcon"></span></span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- -------------------------------------------------------- stage -->
+        <main class="image-gen-results-stage">
+          <div class="stage-topbar">
+            <button class="tab" id="historyTab"></button>
+          </div>
+          <div class="image-gen-output-region" id="output"></div>
+          <aside class="history-panel" id="historyPanel">
+            <div class="head">
+              <span class="title">History</span>
+              <span class="spacer"></span>
+              <button class="icon-btn" id="historyDownloadBtn" title="Download ZIP"></button>
+              <button class="icon-btn" id="historyClearBtn" title="Clear Image History"></button>
+              <button class="icon-btn" id="historyCloseBtn" title="Close"></button>
+            </div>
+            <div class="list" id="historyList"></div>
+            <div class="foot">
+              <button class="btn sm" id="historySelectBtn">Select</button>
+              <button class="btn sm" id="historyDeleteSelBtn">Delete Selected</button>
+            </div>
+          </aside>
+        </main>
+
+        <!-- mobile bottom action bar (visible <= 820px only) -->
+        <div class="mobile-bottom-bar" id="mobileBottomBar">
+          <button class="m-bar-btn" id="mImportBtn" title="Import Image"></button>
+          <button class="image-gen-generate-button m-generate" id="mGenerateBtn">
+            <span class="lbl" id="mGenerateLabel">Generate 1 Image</span>
+            <span class="cost"><span id="mGenerateCost">0</span><span id="mGenerateCostIcon"></span></span>
+          </button>
+          <button class="m-bar-btn" id="mHistoryBtn" title="History"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toasts" id="toasts"></div>
+    <div id="overlayRoot"></div>
+    <input type="file" id="filePicker" accept="image/png,image/webp,image/jpeg" class="hidden">
+  </div>
+
+  <script src="runtime.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
